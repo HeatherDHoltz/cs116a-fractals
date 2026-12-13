@@ -1,3 +1,4 @@
+pub mod demo;
 pub mod fractal;
 pub mod camera;
 pub mod film;
@@ -24,6 +25,10 @@ use texture::Texture;
 type RenderResult = Result<(), Box<dyn Error>>;
 
 fn main() -> RenderResult {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.first().map(String::as_str) != Some("earth") {
+        return demo::run(&args);
+    }
     let material = Material {
         diffuse: Vec3::ONE,
         specular: Vec3::splat(0.08),
