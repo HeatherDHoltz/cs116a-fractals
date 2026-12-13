@@ -27,7 +27,7 @@ The arguments in order are view, width, sample grid side, lighting and PNG path.
 | Shadows and reflections | [hard](images/hard.png) → [soft](images/soft.png) → [reflective](images/reflective.png) | Nine samples throughout. Inspect the upper recess for shadow falloff, then the highlights from Venice. |
 | Camera move | [hero](images/hero.png) → [ridge](images/ridge.png) → [detail](images/detail.png) | The camera approaches a ridge and aims into the opening. Field of view stays at 38 degrees. Each image traces new rays. |
 | Hit threshold | [coarse](images/coarse.png) → [detail](images/detail.png) | Same close camera and nine samples. An oversized epsilon rounds the folds and fills gaps. The smaller value resolves thin edges. |
-| Second fractal | [sponge](images/sponge.png) | Recursively cut three perpendicular square tunnels from a cube. A central ray passes through. |
+| Second fractal | [sponge](images/sponge.png) | Recursively cut three perpendicular square tunnels from a cube. A ray along the z-axis passes through the center tunnel. The angled camera sees part of the tunnel wall. |
 
 View names are `analytic`, `sphere`, `bulb`, `ridge`, `detail`, `coarse` and `sponge`. Lighting modes are `base`, `hard`, `soft` and `metal`. The separate `earth` command runs the previous assignment.
 
