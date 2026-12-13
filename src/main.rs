@@ -1,3 +1,4 @@
+pub mod fractal;
 pub mod camera;
 pub mod film;
 pub mod material;
