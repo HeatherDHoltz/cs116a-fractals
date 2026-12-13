@@ -1,0 +1,8 @@
+[package]
+name = "renderer-project"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+glam = "0.33.6"
+image = { version = "0.24.9", default-features = false, features = ["png", "jpeg"] }
