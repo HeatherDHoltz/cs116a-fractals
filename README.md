@@ -62,7 +62,7 @@ The smoother image cost about 15.3 times as much in this run. [Raw output](timin
 
 ## Assets and project materials
 
-The fractals use procedural colors and a single point light. The earlier Earth JPEG comes from the Stage 4 course bundle. All scene parameters are in Rust.
+The fractals use procedural colors and a single point light. The earlier Earth JPEG comes from the Stage 4 course bundle. All scene parameters are in Rust. The accompanying course documentation lists code contributions by file.
 
 - [Poster source](presentation/Poster.pptx). Adapted from the CS 116A poster template preview, originally based on PosterPresentations.com.
 - [Slides with speaker notes](presentation/Talk.pptx)
