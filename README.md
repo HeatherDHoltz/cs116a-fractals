@@ -2,6 +2,8 @@
 
 Heather Holtz · CS 116A · Fall 2026 · Option I
 
+[Narrated demo (MP4, 5 minutes, 1080p)](presentation/Walkthrough.mp4) · [Poster (PDF)](presentation/Poster.pdf) · [Slides (PDF)](presentation/Talk.pdf)
+
 ![A power-eight Mandelbulb with orange ridges and blue recesses](images/hero.png)
 
 How much detail appears when the camera moves closer? A power-eight Mandelbulb and a four-level Menger sponge share the camera, rays and PNG film from the Stage 4 Rust ray tracer. The original analytic renderer is still available.
@@ -61,6 +63,5 @@ The smoother image cost about 15.3 times as much in this run. [Raw output](timin
 
 The fractals use procedural colors and a single point light. The earlier Earth JPEG comes from the Stage 4 course bundle. All scene parameters are in Rust.
 
-- [Poster](presentation/Poster.pdf) · [PowerPoint source](presentation/Poster.pptx). Adapted from the CS 116A poster template preview, originally based on PosterPresentations.com.
-- [Talk slides with speaker notes](presentation/Talk.pptx) · [Slide PDF](presentation/Talk.pdf)
-- [Five-minute demo footage](presentation/Walkthrough-silent.mp4) · 1080p, silent. The final narrated recording is pending.
+- [Poster source](presentation/Poster.pptx). Adapted from the CS 116A poster template preview, originally based on PosterPresentations.com.
+- [Slides with speaker notes](presentation/Talk.pptx)
