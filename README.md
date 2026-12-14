@@ -62,5 +62,6 @@ The smoother image cost about 13.7 times as much in this run. [Raw output](timin
 
 [Venice Sunset](https://polyhaven.com/a/venice_sunset) by Greg Zaal, Poly Haven, CC0, from the course IBL exercise. The earlier Earth JPEG comes from the Stage 4 course bundle. All scene parameters are in Rust.
 
-- [Poster PDF](presentation/Poster.pdf) and [editable PowerPoint](presentation/Poster.pptx). Reconstructed from the Canvas preview of the CS 116A template, based on PosterPresentations.com. The original PowerPoint download was blocked. The header uses text in place of the original logo.
-- [Talk slides with speaker notes](presentation/Talk.pptx) and [PDF backup](presentation/Talk.pdf). The notes target 2 minutes 55 seconds, including a short live demo.
+- [Poster](presentation/Poster.pdf) · [PowerPoint source](presentation/Poster.pptx). Adapted from the CS 116A poster template preview, originally based on PosterPresentations.com.
+- [Talk slides with speaker notes](presentation/Talk.pptx) · [Slide PDF](presentation/Talk.pdf)
+- [Five-minute demo footage](presentation/Walkthrough-silent.mp4) · 1080p, silent. The final narrated recording is pending.
