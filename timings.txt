@@ -1,12 +1,11 @@
 images/analytic.png  Stage 4 analytic sphere  1440x1080  1 spp  1 thread
-images/sphere.png  sphere base  1440x1080  1 spp  epsilon 0.0004669  10 threads  0.057 s
-images/before.png  bulb base  1440x1080  1 spp  epsilon 0.0004669  10 threads  0.975 s
-images/single.png  bulb metal  1440x1080  1 spp  epsilon 0.0004669  10 threads  1.097 s
-images/hero.png  bulb metal  1440x1080  16 spp  epsilon 0.0004669  10 threads  14.999 s
-images/sponge.png  sponge metal  1440x1080  16 spp  epsilon 0.0006367  10 threads  2.349 s
-images/hard.png  bulb hard  1440x1080  9 spp  epsilon 0.0004669  10 threads  9.094 s
-images/soft.png  bulb soft  1440x1080  9 spp  epsilon 0.0004669  10 threads  8.562 s
-images/reflective.png  bulb metal  1440x1080  9 spp  epsilon 0.0004669  10 threads  8.609 s
-images/ridge.png  ridge metal  1440x1080  9 spp  epsilon 0.0001347  10 threads  25.569 s
-images/coarse.png  coarse metal  1440x1080  9 spp  epsilon 0.0080000  10 threads  3.685 s
-images/detail.png  detail metal  1440x1080  9 spp  epsilon 0.0000599  10 threads  22.269 s
+images/sphere.png  sphere base  1440x1080  1 spp  epsilon 0.0004669  10 threads  0.077 s
+images/before.png  bulb base  1440x1080  1 spp  epsilon 0.0004669  10 threads  1.182 s
+images/single.png  bulb soft  1440x1080  1 spp  epsilon 0.0004669  10 threads  1.243 s
+images/hero.png  bulb soft  1440x1080  16 spp  epsilon 0.0004669  10 threads  18.998 s
+images/sponge.png  sponge soft  1440x1080  16 spp  epsilon 0.0006367  10 threads  2.409 s
+images/hard.png  bulb hard  1440x1080  9 spp  epsilon 0.0004669  10 threads  10.818 s
+images/soft.png  bulb soft  1440x1080  9 spp  epsilon 0.0004669  10 threads  10.976 s
+images/ridge.png  ridge soft  1440x1080  9 spp  epsilon 0.0001347  10 threads  30.965 s
+images/coarse.png  coarse soft  1440x1080  9 spp  epsilon 0.0080000  10 threads  4.907 s
+images/detail.png  detail soft  1440x1080  9 spp  epsilon 0.0000599  10 threads  32.049 s

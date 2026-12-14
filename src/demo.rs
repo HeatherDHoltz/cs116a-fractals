@@ -1,26 +1,7 @@
 use crate::{RenderResult, camera::Camera, film::Film, fractal::Field, ray::Ray};
 use glam::Vec3;
-use image::{Rgb32FImage, codecs::hdr::HdrDecoder};
 use rayon::prelude::*;
-use std::{f32::consts::PI, fs::File, io::BufReader, time::Instant};
-
-fn environment() -> image::ImageResult<Rgb32FImage> {
-    let file = File::open("assets/venice_sunset_1k.hdr")?;
-    let decoder = HdrDecoder::new(BufReader::new(file))?;
-    let meta = decoder.metadata();
-    let pixels = decoder.read_image_hdr()?;
-    Ok(Rgb32FImage::from_fn(meta.width, meta.height, |x, y| {
-        pixels[(y * meta.width + x) as usize]
-    }))
-}
-
-fn lookup(map: &Rgb32FImage, d: Vec3) -> Vec3 {
-    let u = (0.5 + d.z.atan2(d.x) / (2.0 * PI)).rem_euclid(1.0);
-    let v = d.y.clamp(-1.0, 1.0).acos() / PI;
-    let x = (u * map.width() as f32) as u32 % map.width();
-    let y = ((v * map.height() as f32) as u32).min(map.height() - 1);
-    Vec3::from(map.get_pixel(x, y).0)
-}
+use std::time::Instant;
 
 // One deterministic jittered ray per grid cell. Independent of thread order.
 fn offset(pixel: u32, i: u32, grid: u32) -> (f32, f32) {
@@ -62,7 +43,6 @@ struct Scene {
     field: Field,
     eps: f32,
     lighting: &'static str,
-    map: Rgb32FImage,
 }
 impl Scene {
     fn trace(&self, ray: &Ray) -> Vec3 {
@@ -72,7 +52,7 @@ impl Scene {
             return Vec3::new(0.003, 0.006, 0.015).lerp(Vec3::new(0.028, 0.071, 0.11), sky);
         };
         let n = hit.normal;
-        let to_light = Vec3::new(-3.5, 4.0, 2.5) - hit.point;
+        let to_light = Vec3::new(4.0, 3.0, 2.0) - hit.point;
         let l = to_light.normalize();
         let diffuse = n.dot(l).max(0.0);
         let halfway = (l + eye).normalize_or_zero();
@@ -85,7 +65,7 @@ impl Scene {
                 l,
                 to_light.length(),
                 self.eps,
-                self.lighting != "hard" && self.lighting != "base",
+                self.lighting == "soft",
             );
         }
         if self.lighting == "base" {
@@ -96,16 +76,8 @@ impl Scene {
         let tint = Vec3::new(0.012, 0.28, 0.38).lerp(Vec3::new(1.0, 0.41, 0.105), mix * mix);
         let ao = 1.0 / (1.0 + 0.032 * hit.steps as f32);
         let direct = visibility * (tint * diffuse * 1.85 + Vec3::splat(spec * 0.85));
-        let fill = tint * Vec3::new(0.06, 0.095, 0.16) * ao;
-        let rim = (1.0 - n.dot(eye).clamp(0.0, 1.0)).powi(4);
-        if self.lighting != "metal" {
-            return direct + fill;
-        }
-        // Tint the HDR reflection like a conductor. Grazing angles reflect more white.
-        let reflected = 2.0 * n.dot(eye) * n - eye;
-        let fresnel = tint.lerp(Vec3::ONE, rim);
-        let reflection = lookup(&self.map, reflected).min(Vec3::splat(5.0));
-        direct + fill + fresnel * reflection * ao * ao * 0.85
+        let fill = tint * Vec3::new(0.16, 0.22, 0.32) * ao;
+        direct + fill
     }
 }
 
@@ -118,7 +90,7 @@ pub fn run(args: &[String]) -> RenderResult {
     let view = arg(0, "bulb");
     let width: u32 = arg(1, "400").parse()?;
     let grid: u32 = arg(2, "1").parse()?;
-    let light = arg(3, "metal");
+    let light = arg(3, "soft");
     let file = arg(4, "preview.png");
     if !(16..=4096).contains(&width) || !(1..=8).contains(&grid) || args.len() > 5 {
         return Err("usage: VIEW [width 16..4096] [grid 1..8] [LIGHT] [path.png]".into());
@@ -127,8 +99,7 @@ pub fn run(args: &[String]) -> RenderResult {
         "base" => "base",
         "hard" => "hard",
         "soft" => "soft",
-        "metal" => "metal",
-        _ => return Err("choose base, hard, soft or metal".into()),
+        _ => return Err("choose base, hard or soft".into()),
     };
     let field = match view.as_str() {
         "analytic" | "sphere" => Field::Sphere,
@@ -159,7 +130,7 @@ pub fn run(args: &[String]) -> RenderResult {
         let original = crate::scene::Scene {
             shapes: vec![Box::new(Sphere::new(Vec3::ZERO, 1.0, gray))],
             lights: vec![PointLight {
-                position: Vec3::new(-3.5, 4.0, 2.5),
+                position: Vec3::new(4.0, 3.0, 2.0),
                 color: Vec3::ONE,
             }],
         };
@@ -185,7 +156,6 @@ pub fn run(args: &[String]) -> RenderResult {
         field,
         eps,
         lighting,
-        map: environment()?,
     };
     let threads = rayon::current_num_threads();
     let start = Instant::now();
@@ -245,12 +215,5 @@ mod tests {
         let v = shadow(Field::Sphere, p, graze, 5.0, 0.0001, true);
         assert!(v > 0.0 && v < 1.0);
         assert_eq!(shadow(Field::Sphere, p, graze, 5.0, 0.0001, false), 1.0);
-    }
-    #[test]
-    fn hdr_poles_and_seam() {
-        let map = environment().unwrap();
-        for d in [Vec3::Y, -Vec3::Y, -Vec3::X, Vec3::Z] {
-            assert!(lookup(&map, d).is_finite());
-        }
     }
 }

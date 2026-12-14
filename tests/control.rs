@@ -24,3 +24,27 @@ fn same_silhouette() {
         .count();
     assert!(different < 90, "{different} pixels changed");
 }
+
+#[test]
+fn default_demo_needs_no_external_assets() {
+    let dir = std::env::temp_dir().join(format!("cs116a-default-{}", std::process::id()));
+    std::fs::create_dir(&dir).unwrap();
+    let result = std::process::Command::new(env!("CARGO_BIN_EXE_renderer-project"))
+        .args(["bulb", "64", "1"])
+        .current_dir(&dir)
+        .output()
+        .unwrap();
+    let png = dir.join("preview.png");
+    let dimensions = image::image_dimensions(&png).ok();
+    if png.exists() {
+        std::fs::remove_file(png).unwrap();
+    }
+    std::fs::remove_dir(dir).unwrap();
+    assert!(
+        result.status.success(),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    assert!(String::from_utf8_lossy(&result.stdout).contains("bulb soft"));
+    assert_eq!(dimensions, Some((64, 48)));
+}
