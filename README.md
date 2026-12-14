@@ -2,7 +2,7 @@
 
 Heather Holtz · CS 116A · Fall 2026 · Option I
 
-[Narrated demo (MP4, 5 minutes, 1080p)](presentation/Walkthrough.mp4) · [Poster (PDF)](presentation/Poster.pdf) · [Slides (PDF)](presentation/Talk.pdf)
+[Narrated demo (MP4, 4 min 30 s, 1080p)](presentation/Walkthrough.mp4) · [Poster (PDF)](presentation/Poster.pdf) · [Slides (PDF)](presentation/Talk.pdf)
 
 ![A power-eight Mandelbulb with orange ridges and blue recesses](images/hero.png)
 
@@ -36,7 +36,7 @@ View names are `analytic`, `sphere`, `bulb`, `ridge`, `detail`, `coarse` and `sp
 ## How it works
 
 - **Intersections and the refraction lecture.** [main.rs](src/main.rs) dispatches the demo. [camera.rs](src/camera.rs) supplies normalized rays. In [fractal.rs](src/fractal.rs), a radius-two bounding sphere limits the search. Each step advances by 0.85 times the estimated distance. A sample below epsilon counts as a hit. The search stops on exit or after 256 steps. This is iterative surface finding. It does not simulate transmission through glass.
-- **Fractal geometry.** Start the orbit at the sample point p. Raise the radius to the eighth power, multiply both spherical angles by eight and add p. Track radial growth with `dr = 8 r^7 dr + 1`, starting at one. On escape beyond radius four, estimate distance with `0.5 r ln(r) / dr`. Treat a nonescaping orbit after 14 iterations as interior. The origin guard avoids division by zero. The sponge instead folds space into cells, subtracts a cross of tunnels, then triples the cell frequency, four times.
+- **Fractal geometry.** Start the orbit at the sample point p. For the power-eight rule [5], raise the radius to the eighth power, multiply both spherical angles by eight and add p. Track radial growth with `dr = 8 r^7 dr + 1`, starting at one. On escape beyond radius four, estimate distance with `0.5 r ln(r) / dr`. Treat a nonescaping orbit after 14 iterations as interior. The origin guard avoids division by zero. The sponge instead folds space into cells, subtracts a cross of tunnels, then triples the cell frequency, four times.
 - **Normals and texture mapping.** Subtract the field values on opposite sides of each axis and normalize the three differences. The smallest orbit radius selects teal or copper. Sponge color uses the cut level. More march steps darken the ambient term as a cheap approximation to occlusion. Grazing rays can also take many steps.
 - **Sampling and distributed ray tracing.** [demo.rs](src/demo.rs) extends Stage 4 diffuse and halfway-vector shading. A shadow ray starts four epsilons off the surface. A blocker before the light gives zero visibility. For a near miss, keep the minimum of one and `5.5 d / t` along the ray. This approximates a penumbra with one shadow ray. It does not integrate a physical area light. Average linear RGB over the strata before Reinhard compression and gamma correction.
 - **Limits.** The Mandelbulb estimator is approximate. Damping reduces overshoot without guaranteeing perfect hits. The finite orbit, march and shadow budgets can lose thin geometry. A larger threshold also increases the normal spacing and shadow offset. The coarse view deliberately reproduces this failure.
@@ -57,7 +57,8 @@ The smoother image cost about 15.3 times as much in this run. [Raw output](timin
 1. J. C. Hart, D. J. Sandin and L. H. Kauffman. [Ray Tracing Deterministic 3-D Fractals](https://doi.org/10.1145/74333.74363). SIGGRAPH, 1989, pp. 289–296. Distance estimation for fractal surfaces motivated tracking an orbit and its growth. The paper studies other fractals, including quaternion Julia sets.
 2. J. C. Hart. [Sphere tracing: A geometric method for the antialiased ray tracing of implicit surfaces](https://doi.org/10.1007/s003710050084). The Visual Computer 12, 1996, pp. 527–545. The radius of an empty region determines the next step. The sphere control illustrates the exact-distance case.
 3. M. Pharr, W. Jakob and G. Humphreys. [Physically Based Rendering, 4th ed., Stratified Sampler](https://pbr-book.org/4ed/Sampling_and_Reconstruction/Stratified_Sampler). MIT Press, 2023. One jittered point per subcell gives broad coverage of each pixel.
-4. A. Hadji-Kyriacou and O. Arandjelović. [Raymarching Distance Fields with CUDA](https://doi.org/10.3390/electronics10222730). Electronics 10(22), 2730, 2021. Equation 13 supplies the running minimum for soft shadows. The implementation here runs on the CPU.
+4. A. Hadji-Kyriacou and O. Arandjelović. [Raymarching Distance Fields with CUDA](https://doi.org/10.3390/electronics10222730). Electronics 10(22), 2730, 2021. Equation 13 supplies the running minimum for soft shadows. The implementation here runs on the CPU. The shadow hardness coefficient is set to 5.5.
+5. V. da Silva, T. Novello, H. Lopes and L. Velho. [Real-Time Rendering of Complex Fractals](https://doi.org/10.1007/978-1-4842-7185-8_33). Ray Tracing Gems II, Apress, 2021, pp. 529–544. Equation 33.1 defines the spherical power used in the Mandelbulb orbit in [fractal.rs](src/fractal.rs).
 
 ## Assets and project materials
 
